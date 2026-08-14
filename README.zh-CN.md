@@ -2,7 +2,7 @@
 
 这是 Trainingload.ai 面向 AI Agent Host 的独立开源接入仓库，首批支持 Codex 和 DeepSeek Harness。
 
-仓库坚持“薄适配层”原则：训练业务逻辑、OAuth scope、权限判断、数据最小化和 MCP tool 行为仍由 `https://api.trainingload.ai/mcp` 统一负责。Codex 与 DeepSeek Harness 只是以各自原生方式连接同一个远程 MCP 服务，避免能力漂移。
+仓库坚持“薄适配层”原则：训练业务逻辑、权限判断、数据最小化和 MCP tool 行为仍由 `https://api.trainingload.ai/mcp` 统一负责。Host adapter 固定同一组最小权限 OAuth scope，确保 Codex 与 DeepSeek Harness 只申请读取数据所需的权限。
 
 ## Codex
 
@@ -15,7 +15,7 @@ codex plugin marketplace add .
 codex plugin add trainingload@trainingload-agent-plugins
 ```
 
-首次调用 Trainingload.ai tool 时，Codex 会根据远程 MCP 的 challenge 和 metadata 发起 OAuth 授权，并申请 `offline_access`。之后由 Codex Host 安全保存并轮换 refresh token，不需要每小时重新授权。
+首次调用 Trainingload.ai tool 时，Codex 会根据远程 MCP 的 challenge 和 metadata 发起 OAuth 授权，并明确申请 `openid profile email offline_access profile:read activity:read`。之后由 Codex Host 安全保存并轮换 refresh token，不需要每小时重新授权。
 
 仓库提交的插件固定指向生产端点。生产路由部署前，本地开发可以临时把 `plugins/trainingload/.mcp.json` 改为 `http://localhost:3001/mcp`，重新安装本地插件；提交前必须恢复生产地址。
 

@@ -2,7 +2,7 @@
 
 Open-source, thin client integrations that connect AI agent hosts to Trainingload.ai's single remote MCP endpoint.
 
-This repository deliberately contains no Trainingload.ai business logic. OAuth scopes, authorization, data minimization, and tool behavior remain server-owned at `https://api.trainingload.ai/mcp`, so Codex and DeepSeek Harness receive the same contract.
+This repository deliberately contains no Trainingload.ai business logic. Authorization, data minimization, and tool behavior remain server-owned at `https://api.trainingload.ai/mcp`. Host adapters pin the same least-privilege OAuth scope subset so Codex and DeepSeek Harness request only the read access they need.
 
 ## Integrations
 
@@ -17,7 +17,7 @@ codex plugin marketplace add .
 codex plugin add trainingload@trainingload-agent-plugins
 ```
 
-On first use, Codex discovers OAuth from the remote MCP endpoint and asks the user to authorize Trainingload.ai. The host requests `offline_access` and renews the one-hour access token with a rotating refresh token.
+On first use, Codex discovers OAuth from the remote MCP endpoint and asks the user to authorize Trainingload.ai. The plugin explicitly requests `openid profile email offline_access profile:read activity:read`; the host renews the one-hour access token with a rotating refresh token.
 
 The committed plugin targets the production endpoint. Before that route is deployed, local development can temporarily change `plugins/trainingload/.mcp.json` to `http://localhost:3001/mcp`, reinstall the local plugin, and restore the file before committing.
 

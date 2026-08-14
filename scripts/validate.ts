@@ -12,6 +12,7 @@ type McpConfiguration = {
     trainingload: {
       type: string;
       url: string;
+      scopes: string[];
     };
   };
 };
@@ -58,6 +59,14 @@ assert.equal(
   mcp.mcpServers.trainingload.url,
   'https://api.trainingload.ai/mcp',
 );
+assert.deepEqual(mcp.mcpServers.trainingload.scopes, [
+  'openid',
+  'profile',
+  'email',
+  'offline_access',
+  'profile:read',
+  'activity:read',
+]);
 assert.equal(marketplace.plugins.length, 1);
 const marketplacePlugin = marketplace.plugins[0];
 assert.ok(marketplacePlugin);

@@ -2,7 +2,15 @@
   "mcpServers": {
     "trainingload": {
       "type": "http",
-      "url": "https://api.trainingload.ai/mcp"
+      "url": "https://api.trainingload.ai/mcp",
+      "scopes": [
+        "openid",
+        "profile",
+        "email",
+        "offline_access",
+        "profile:read",
+        "activity:read"
+      ]
     }
   }
 }
