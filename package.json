@@ -1,0 +1,39 @@
+{
+  "name": "trainingload-agent-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source Trainingload.ai integrations for Codex and DeepSeek Harness",
+  "license": "MIT",
+  "repository": "https://github.com/Buerber/trainingload-agent-plugins",
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=10.0.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^6.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@deepseek-ai/dsh-subprocess-local",
+      "koffi",
+      "node-pty",
+      "protobufjs"
+    ]
+  },
+  "scripts": {
+    "clean": "node scripts/clean.ts",
+    "build": "pnpm clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "node scripts/validate.ts",
+    "test": "node --test adapters/deepseek-harness/test/*.test.ts",
+    "check": "pnpm typecheck && pnpm validate && pnpm test && pnpm build",
+    "preflight": "pnpm build && node dist/scripts/preflight.js",
+    "dsh": "pnpm build && node dist/adapters/deepseek-harness/bin/launch.js"
+  }
+}

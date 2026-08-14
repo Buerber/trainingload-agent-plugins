@@ -1,0 +1,16 @@
+# OAuth access tokens are injected by the compiled TypeScript launcher and are never committed.
+- insert:
+    - id: trainingload-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: trainingload
+        transport: streamable-http
+        url: !!js process.env.TRAININGLOAD_MCP_URL || 'https://api.trainingload.ai/mcp'
+        headers:
+          Authorization: !!js '`Bearer ${process.env.TRAININGLOAD_ACCESS_TOKEN}`'
+        failOnStartupError: true
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10

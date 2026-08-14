@@ -1,0 +1,43 @@
+{
+  "name": "trainingload",
+  "version": "0.1.0+codex.20260814103349",
+  "description": "Read your authorized Trainingload.ai athlete profile and activity summaries from Codex.",
+  "author": {
+    "name": "Trainingload.ai",
+    "url": "https://www.trainingload.ai"
+  },
+  "homepage": "https://www.trainingload.ai",
+  "repository": "https://github.com/Buerber/trainingload-agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "trainingload",
+    "fitness",
+    "activities",
+    "mcp",
+    "oauth"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Trainingload.ai",
+    "shortDescription": "Read your training profile and activities",
+    "longDescription": "Connect your Trainingload.ai account with OAuth and let Codex read privacy-reduced athlete profile and activity summaries through the Trainingload.ai MCP server.",
+    "developerName": "Trainingload.ai",
+    "category": "Health & Fitness",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://www.trainingload.ai",
+    "privacyPolicyURL": "https://www.trainingload.ai/en/privacy",
+    "termsOfServiceURL": "https://www.trainingload.ai/en/terms-and-conditions",
+    "defaultPrompt": [
+      "Summarize my recent training activities.",
+      "Show my athlete profile and training thresholds.",
+      "Compare my latest runs by duration and training load."
+    ],
+    "brandColor": "#00BFA5",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "trainingload-agent-plugins",
+  "interface": {
+    "displayName": "Trainingload.ai Agent Plugins"
+  },
+  "plugins": [
+    {
+      "name": "trainingload",
+      "source": {
+        "source": "local",
+        "path": "./plugins/trainingload"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Health & Fitness"
+    }
+  ]
+}
